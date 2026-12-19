@@ -26,7 +26,7 @@ def detect_midblock_halt(sim_inputs: dict) -> dict:
 
 def fetch_live_weather_details(lat: float, lon: float, fallback_cap: int = 110) -> dict:
     url = (
-        f"https://open-meteo.com"
+        f"https://api.open-meteo.com/v1/forecast"
         f"?latitude={lat}&longitude={lon}&current=temperature_2m,precipitation,visibility"
     )
     try:
