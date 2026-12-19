@@ -30,7 +30,7 @@ def fetch_live_weather_details(lat: float, lon: float, fallback_cap: int = 110) 
         f"?latitude={lat}&longitude={lon}&current=temperature_2m,precipitation,visibility"
     )
     try:
-        resp = requests.get(url, timeout=2)
+        resp = requests.get(url, timeout=10)
         if resp.status_code == 200:
             current = resp.json().get("current", {})
             temp = current.get("temperature_2m", 28.0)
